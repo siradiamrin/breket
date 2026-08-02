@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengaturan — Admin Indari Cup</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="dashboard.html" class="navbar-brand">
+        <svg class="navbar-logo-default" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#2ecc71" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="9" fill="#2ecc71"/>
+          <path d="M18 9 L20 13 L18 17 L16 13 Z" fill="#071a0f"/>
+          <path d="M9 18 L13 20 L17 18 L13 16 Z" fill="#071a0f"/>
+          <path d="M27 18 L23 20 L19 18 L23 16 Z" fill="#071a0f"/>
+          <path d="M18 27 L16 23 L18 19 L20 23 Z" fill="#071a0f"/>
+        </svg>
+        <div class="brand-text"><span class="brand-title">Admin Panel</span><span class="brand-subtitle">Indari Cup I 2026</span></div>
+      </a>
+      <div style="display:flex;align-items:center;gap:var(--sp-3);">
+        <span style="font-size:var(--fs-xs);color:var(--c-text-muted);" id="adminEmail"></span>
+        <button onclick="adminLogout()" class="btn btn-ghost btn-sm">Keluar</button>
+      </div>
+    </div>
+  </nav>
+  <div class="admin-mobile-nav">
+    <a href="dashboard.html" class="admin-mobile-link">🏠 Dashboard</a>
+    <a href="scores.html"    class="admin-mobile-link">⚽ Input Skor</a>
+    <a href="teams.html"     class="admin-mobile-link">👥 Tim</a>
+    <a href="history.html"   class="admin-mobile-link">🏅 Sejarah</a>
+    <a href="settings.html"  class="admin-mobile-link active">⚙️ Pengaturan</a>
+  </div>
+
+  <div class="page-wrapper" style="padding-top:calc(var(--nav-h) + 52px);">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link">🏠 Dashboard</a></li>
+          <li><a href="scores.html"    class="sidebar-link">⚽ Input Skor</a></li>
+          <li><a href="teams.html"     class="sidebar-link">👥 Manajemen Tim</a></li>
+          <li><a href="history.html"   class="sidebar-link">🏅 Riwayat Juara</a></li>
+          <li><a href="settings.html"  class="sidebar-link active">⚙️ Pengaturan</a></li>
+        </ul>
+      </aside>
+
+      <main class="admin-main" style="max-width:560px;">
+        <h1 class="page-title">Pengaturan Turnamen</h1>
+        <p class="page-subtitle" style="margin-bottom:var(--sp-8);">Nama turnamen dan logo yang tampil di seluruh situs</p>
+
+        <!-- Current logo preview -->
+        <div class="card" style="margin-bottom:var(--sp-6);">
+          <h2 class="card-title">Logo Saat Ini</h2>
+          <div id="currentLogoWrap" style="display:flex;align-items:center;gap:var(--sp-4);">
+            <div id="currentLogo" style="width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:var(--c-surface-2);border-radius:var(--r-lg);border:1px solid var(--c-border);">
+              <!-- Filled by JS -->
+            </div>
+            <div>
+              <div style="font-weight:600;" id="currentName">—</div>
+              <div style="font-size:var(--fs-xs);color:var(--c-text-muted);">Nama & logo aktif saat ini</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings form -->
+        <div class="card">
+          <h2 class="card-title">Edit Pengaturan</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="settingName">Nama Turnamen</label>
+            <input class="form-input" type="text" id="settingName"
+                   placeholder="Indari Cup I 2026"/>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Upload Logo Baru</label>
+            <div class="alert alert-info" style="margin-bottom:var(--sp-3);">
+              <span>💡</span>
+              <span>Logo akan menggantikan default SVG di semua halaman. Gunakan gambar persegi (1:1), minimal 200×200px.</span>
+            </div>
+            <div class="file-upload-area" id="logoUploadArea">
+              <input type="file" id="logoFile" accept="image/jpeg,image/png,image/webp,image/svg+xml"/>
+              <div class="upload-icon">🖼️</div>
+              <div class="upload-text">Klik untuk pilih logo</div>
+              <div class="upload-hint">JPG, PNG, WebP, SVG · Maks 2MB</div>
+            </div>
+            <div id="logoPreviewWrap" style="display:none;margin-top:var(--sp-3);text-align:center;">
+              <img id="logoPreviewImg" src="" alt="Preview logo"
+                   style="width:80px;height:80px;object-fit:contain;border-radius:var(--r-md);border:1px solid var(--c-border);padding:4px;background:var(--c-surface-2);" />
+              <p style="font-size:var(--fs-xs);color:var(--c-text-muted);margin-top:var(--sp-1);">Preview logo baru</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-4);">
+            <button class="btn btn-primary" id="btnSaveSettings">💾 Simpan Pengaturan</button>
+            <button class="btn btn-ghost" id="btnResetLogo" style="color:var(--c-danger);">🗑 Hapus Logo (pakai default)</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/admin/auth.js"></script>
+  <script src="../js/admin/manage-settings.js"></script>
+</body>
+</html>

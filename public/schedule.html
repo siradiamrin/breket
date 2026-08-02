@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jadwal & Hasil — Indari Cup I 2026</title>
+  <meta name="description" content="Jadwal dan hasil pertandingan Indari Cup I 2026. Pool dan babak gugur."/>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <svg class="navbar-logo-default" id="navLogo" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#2ecc71" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="9" fill="#2ecc71"/>
+          <path d="M18 9 L20 13 L18 17 L16 13 Z" fill="#071a0f"/>
+          <path d="M9 18 L13 20 L17 18 L13 16 Z" fill="#071a0f"/>
+          <path d="M27 18 L23 20 L19 18 L23 16 Z" fill="#071a0f"/>
+          <path d="M18 27 L16 23 L18 19 L20 23 Z" fill="#071a0f"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Indari Cup</span>
+          <span class="brand-subtitle">I · 2026</span>
+        </div>
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="standings.html" class="nav-link">📊 Klasemen</a></li>
+        <li><a href="schedule.html"  class="nav-link active">📅 Jadwal</a></li>
+        <li><a href="bracket.html"   class="nav-link">🏆 Bracket</a></li>
+        <li><a href="history.html"   class="nav-link">🏅 Sejarah</a></li>
+        <li><a href="../admin/login.html" class="nav-link" style="margin-left:var(--sp-2);border:1px solid var(--c-border);border-radius:var(--r-md);">🔐 Admin</a></li>
+      </ul>
+      <button class="navbar-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="navbar-drawer" id="navDrawer">
+    <ul class="drawer-nav">
+      <li><a href="standings.html" class="nav-link">📊 Klasemen</a></li>
+      <li><a href="schedule.html"  class="nav-link active">📅 Jadwal & Hasil</a></li>
+      <li><a href="bracket.html"   class="nav-link">🏆 Bagan Bracket</a></li>
+      <li><a href="history.html"   class="nav-link">🏅 Sejarah Juara</a></li>
+      <li><a href="../admin/login.html" class="nav-link" style="margin-top:var(--sp-4);border:1px solid var(--c-border);">🔐 Login Admin</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper">
+    <main class="page-content">
+      <div class="container">
+        <header class="page-header">
+          <h1 class="page-title">Jadwal & Hasil</h1>
+          <p class="page-subtitle">Semua pertandingan pool dan babak gugur</p>
+        </header>
+
+        <!-- Filter tabs -->
+        <div class="tabs-wrapper">
+          <div class="tabs" id="filterTabs">
+            <button class="tab-btn active" data-filter="all"  id="filter-all">Semua</button>
+            <button class="tab-btn"        data-filter="pool" id="filter-pool">Fase Pool</button>
+            <button class="tab-btn"        data-filter="r16"  id="filter-r16">16 Besar</button>
+            <button class="tab-btn"        data-filter="qf"   id="filter-qf">Perempat Final</button>
+            <button class="tab-btn"        data-filter="sf"   id="filter-sf">Semifinal</button>
+            <button class="tab-btn"        data-filter="final" id="filter-final">Final</button>
+          </div>
+        </div>
+
+        <!-- Schedule content -->
+        <div id="scheduleContent">
+          <div class="loader"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/schedule.js"></script>
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const drawer = document.getElementById('navDrawer');
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.classList.toggle('open');
+      drawer.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+    (async () => {
+      try {
+        const s = await Settings.get();
+        if (s?.logo_url) document.getElementById('navLogo').outerHTML = `<img class="navbar-logo" id="navLogo" src="${s.logo_url}" alt="Logo"/>`;
+      } catch(e){}
+    })();
+  </script>
+</body>
+</html>

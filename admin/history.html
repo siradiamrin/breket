@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riwayat Juara — Admin Indari Cup</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="dashboard.html" class="navbar-brand">
+        <svg class="navbar-logo-default" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#2ecc71" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="9" fill="#2ecc71"/>
+          <path d="M18 9 L20 13 L18 17 L16 13 Z" fill="#071a0f"/>
+          <path d="M9 18 L13 20 L17 18 L13 16 Z" fill="#071a0f"/>
+          <path d="M27 18 L23 20 L19 18 L23 16 Z" fill="#071a0f"/>
+          <path d="M18 27 L16 23 L18 19 L20 23 Z" fill="#071a0f"/>
+        </svg>
+        <div class="brand-text"><span class="brand-title">Admin Panel</span><span class="brand-subtitle">Indari Cup I 2026</span></div>
+      </a>
+      <div style="display:flex;align-items:center;gap:var(--sp-3);">
+        <span style="font-size:var(--fs-xs);color:var(--c-text-muted);" id="adminEmail"></span>
+        <button onclick="adminLogout()" class="btn btn-ghost btn-sm">Keluar</button>
+      </div>
+    </div>
+  </nav>
+  <div class="admin-mobile-nav">
+    <a href="dashboard.html" class="admin-mobile-link">🏠 Dashboard</a>
+    <a href="scores.html"    class="admin-mobile-link">⚽ Input Skor</a>
+    <a href="teams.html"     class="admin-mobile-link">👥 Tim</a>
+    <a href="history.html"   class="admin-mobile-link active">🏅 Sejarah</a>
+    <a href="settings.html"  class="admin-mobile-link">⚙️ Pengaturan</a>
+  </div>
+
+  <div class="page-wrapper" style="padding-top:calc(var(--nav-h) + 52px);">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link">🏠 Dashboard</a></li>
+          <li><a href="scores.html"    class="sidebar-link">⚽ Input Skor</a></li>
+          <li><a href="teams.html"     class="sidebar-link">👥 Manajemen Tim</a></li>
+          <li><a href="history.html"   class="sidebar-link active">🏅 Riwayat Juara</a></li>
+          <li><a href="settings.html"  class="sidebar-link">⚙️ Pengaturan</a></li>
+        </ul>
+      </aside>
+
+      <main class="admin-main">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-3);margin-bottom:var(--sp-8);">
+          <div>
+            <h1 class="page-title" style="margin-bottom:0;">Riwayat Juara</h1>
+            <p class="page-subtitle">Kelola data dan foto setiap edisi turnamen</p>
+          </div>
+          <button class="btn btn-accent" id="btnAddEdition">+ Tambah Edisi</button>
+        </div>
+
+        <!-- Add/Edit form (hidden by default) -->
+        <div id="editionForm" style="display:none;" class="card" style="margin-bottom:var(--sp-8);">
+          <h2 class="card-title" id="formTitle">Tambah Edisi Baru</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);">
+            <div class="form-group" style="grid-column:span 2;">
+              <label class="form-label" for="fEdition">Nama Edisi</label>
+              <input class="form-input" type="text" id="fEdition" placeholder="Contoh: Indari Cup I"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fYear">Tahun</label>
+              <input class="form-input" type="number" id="fYear" placeholder="2026" min="2020" max="2099"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fFinalDate">Tanggal Final</label>
+              <input class="form-input" type="date" id="fFinalDate"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fChampion">🏆 Nama Juara</label>
+              <input class="form-input" type="text" id="fChampion" placeholder="Nama tim juara"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fRunnerUp">🥈 Runner-up</label>
+              <input class="form-input" type="text" id="fRunnerUp" placeholder="Nama tim runner-up"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fThirdPlace">🥉 Juara 3</label>
+              <input class="form-input" type="text" id="fThirdPlace" placeholder="Nama tim juara 3"/>
+            </div>
+            <div class="form-group" style="grid-column:span 2;">
+              <label class="form-label" for="fNote">Catatan (opsional)</label>
+              <textarea class="form-textarea" id="fNote" placeholder="Cerita singkat turnamen, rekor gol, dll."></textarea>
+            </div>
+          </div>
+
+          <!-- Photo upload -->
+          <div class="form-group">
+            <label class="form-label">Foto Utama</label>
+            <div class="file-upload-area" id="photoUploadArea">
+              <input type="file" id="fPhoto" accept="image/jpeg,image/png,image/webp"/>
+              <div class="upload-icon">📷</div>
+              <div class="upload-text">Klik atau seret foto ke sini</div>
+              <div class="upload-hint">JPG, PNG, WebP · Maks 5MB</div>
+            </div>
+            <div class="photo-preview" id="photoPreview" style="display:none;">
+              <img id="photoPreviewImg" src="" alt="Preview foto"/>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-4);">
+            <button class="btn btn-primary" id="btnSaveEdition">💾 Simpan Edisi</button>
+            <button class="btn btn-ghost"   id="btnCancelForm">Batal</button>
+          </div>
+          <p id="formProgress" style="margin-top:var(--sp-3);font-size:var(--fs-xs);color:var(--c-text-muted);display:none;"></p>
+        </div>
+
+        <!-- History list -->
+        <div id="historyAdminList">
+          <div class="loader"><div class="spinner"></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/admin/auth.js"></script>
+  <script src="../js/admin/manage-history.js"></script>
+</body>
+</html>

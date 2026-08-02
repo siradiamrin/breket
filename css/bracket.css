@@ -1,0 +1,310 @@
+/* ==========================================================
+   css/bracket.css — Tournament Bracket Visualization
+   ========================================================== */
+
+/* --- Bracket Container --- */
+.bracket-outer {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--sp-4);
+  cursor: grab;
+}
+
+.bracket-outer:active { cursor: grabbing; }
+
+.bracket-scroll-hint {
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--c-text-dim);
+  margin-bottom: var(--sp-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 1024px) {
+  .bracket-scroll-hint { display: none; }
+}
+
+/* --- Bracket Layout --- */
+.bracket {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: 900px;
+  padding: var(--sp-4) var(--sp-2);
+  position: relative;
+}
+
+/* --- Round Column --- */
+.bracket-round {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 160px;
+  position: relative;
+}
+
+.bracket-round-header {
+  text-align: center;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  margin-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--c-border);
+}
+
+/* --- Bracket Section (pair of matches → one next match) --- */
+.bracket-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+}
+
+/* --- Bracket Match Card --- */
+.bracket-match-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  position: relative;
+}
+
+/* Connector line going right from match */
+.bracket-match-wrap::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: var(--sp-3);
+  height: 2px;
+  background: var(--c-border-2);
+}
+
+.bracket-round:last-child .bracket-match-wrap::after { display: none; }
+
+/* Vertical connector in bracket-section (joins two matches to one) */
+.bracket-section::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 2px;
+  background: var(--c-border-2);
+}
+
+.bracket-round:last-child .bracket-section::before { display: none; }
+
+.b-match {
+  width: 100%;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color var(--t-base), box-shadow var(--t-base);
+  position: relative;
+}
+
+.b-match:hover {
+  border-color: var(--c-border-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.b-match.has-winner {
+  border-color: rgba(46,204,113,0.3);
+}
+
+.b-match.is-final {
+  border-color: rgba(241,196,15,0.4);
+  box-shadow: 0 0 16px rgba(241,196,15,0.1);
+}
+
+.b-match.is-3rd {
+  border-color: rgba(205,111,38,0.3);
+}
+
+/* Match team row */
+.b-team {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  gap: var(--sp-2);
+  border-bottom: 1px solid var(--c-border);
+  transition: background var(--t-fast);
+}
+
+.b-team:last-child { border-bottom: none; }
+
+.b-team-name {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-text);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.b-team-name.tbd {
+  color: var(--c-text-dim);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.b-team-score {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  min-width: 20px;
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+/* Winner highlight */
+.b-team.winner {
+  background: rgba(46,204,113,0.08);
+}
+
+.b-team.winner .b-team-name {
+  color: var(--c-primary);
+}
+
+.b-team.winner .b-team-score {
+  color: var(--c-primary);
+}
+
+/* --- Match number label --- */
+.b-match-label {
+  position: absolute;
+  top: -18px;
+  left: 4px;
+  font-size: 9px;
+  color: var(--c-text-dim);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* --- Final section center --- */
+.bracket-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  gap: var(--sp-6);
+  padding: 0 var(--sp-3);
+}
+
+.bracket-center .b-match.is-final {
+  width: 100%;
+}
+
+.bracket-center .bracket-round-header {
+  text-align: center;
+  margin-bottom: var(--sp-2);
+}
+
+.final-section,
+.third-section {
+  width: 100%;
+}
+
+.final-title,
+.third-title {
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--sp-2);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.final-title { color: var(--c-gold); }
+.third-title  { color: var(--c-bronze); }
+
+/* --- Champion display (after final) --- */
+.champion-display {
+  text-align: center;
+  padding: var(--sp-4);
+  background: linear-gradient(135deg, rgba(241,196,15,0.08), rgba(244,161,53,0.05));
+  border: 1px solid rgba(241,196,15,0.2);
+  border-radius: var(--r-lg);
+  margin-top: var(--sp-4);
+}
+
+.champion-trophy { font-size: 2.5rem; }
+.champion-label  {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: var(--sp-2) 0 var(--sp-1);
+}
+
+.champion-name {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--c-gold);
+}
+
+/* --- Left / Right halves --- */
+.bracket-left,
+.bracket-right {
+  display: flex;
+  flex: 1;
+  gap: 0;
+}
+
+/* Left side goes L→R */
+.bracket-left { flex-direction: row; }
+
+/* Right side goes R→L (mirrored) */
+.bracket-right {
+  flex-direction: row-reverse;
+}
+
+/* Reverse connector direction for right side */
+.bracket-right .bracket-match-wrap::after {
+  right: auto;
+  left: 0;
+}
+
+.bracket-right .bracket-section::before {
+  right: auto;
+  left: 0;
+}
+
+/* --- Animation: new team slots --- */
+@keyframes slot-fill {
+  from {
+    background: rgba(46,204,113,0.2);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.b-team.just-filled {
+  animation: slot-fill 1.5s ease forwards;
+}
+
+/* --- Mobile bracket (simplified vertical) --- */
+@media (max-width: 639px) {
+  .bracket-outer {
+    padding-bottom: var(--sp-6);
+  }
+}
+
+/* --- Responsive min-widths per round count --- */
+.bracket-round.round-r16 { min-width: 150px; }
+.bracket-round.round-qf  { min-width: 155px; }
+.bracket-round.round-sf  { min-width: 160px; }

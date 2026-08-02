@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Admin — Indari Cup I 2026</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+</head>
+<body>
+  <!-- Navbar admin -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <svg class="navbar-logo-default" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#2ecc71" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="9" fill="#2ecc71"/>
+          <path d="M18 9 L20 13 L18 17 L16 13 Z" fill="#071a0f"/>
+          <path d="M9 18 L13 20 L17 18 L13 16 Z" fill="#071a0f"/>
+          <path d="M27 18 L23 20 L19 18 L23 16 Z" fill="#071a0f"/>
+          <path d="M18 27 L16 23 L18 19 L20 23 Z" fill="#071a0f"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Admin Panel</span>
+          <span class="brand-subtitle">Indari Cup I 2026</span>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:var(--sp-3);">
+        <span style="font-size:var(--fs-xs);color:var(--c-text-muted);" id="adminEmail"></span>
+        <button onclick="adminLogout()" class="btn btn-ghost btn-sm">Keluar</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Admin mobile nav -->
+  <div class="admin-mobile-nav">
+    <a href="dashboard.html" class="admin-mobile-link active">🏠 Dashboard</a>
+    <a href="scores.html"    class="admin-mobile-link">⚽ Input Skor</a>
+    <a href="teams.html"     class="admin-mobile-link">👥 Tim</a>
+    <a href="history.html"   class="admin-mobile-link">🏅 Sejarah</a>
+    <a href="settings.html"  class="admin-mobile-link">⚙️ Pengaturan</a>
+  </div>
+
+  <div class="page-wrapper" style="padding-top:calc(var(--nav-h) + 52px);">
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <nav>
+          <ul class="sidebar-nav">
+            <li><a href="dashboard.html" class="sidebar-link active">🏠 Dashboard</a></li>
+            <li><a href="scores.html"    class="sidebar-link">⚽ Input Skor</a></li>
+            <li><a href="teams.html"     class="sidebar-link">👥 Manajemen Tim</a></li>
+            <li><a href="history.html"   class="sidebar-link">🏅 Riwayat Juara</a></li>
+            <li><a href="settings.html"  class="sidebar-link">⚙️ Pengaturan</a></li>
+            <li style="margin-top:var(--sp-6);">
+              <a href="../public/standings.html" class="sidebar-link" target="_blank">🔗 Lihat Situs Publik</a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main -->
+      <main class="admin-main">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle" style="margin-bottom:var(--sp-8);">Selamat datang, panitia Indari Cup I 2026</p>
+
+        <!-- Stats -->
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-box"><div class="stat-value" id="statTotalMatches">—</div><div class="stat-label">Total Match Pool</div></div>
+          <div class="stat-box"><div class="stat-value" id="statFinished">—</div><div class="stat-label">Selesai</div></div>
+          <div class="stat-box"><div class="stat-value" id="statPending">—</div><div class="stat-label">Belum Main</div></div>
+          <div class="stat-box"><div class="stat-value" id="statBracket">—</div><div class="stat-label">Match Bracket Selesai</div></div>
+        </div>
+
+        <!-- Quick links -->
+        <h2 class="section-title">Aksi Cepat</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-4);margin-bottom:var(--sp-8);">
+          <a href="scores.html" class="card" style="text-decoration:none;display:flex;align-items:center;gap:var(--sp-3);">
+            <span style="font-size:1.6rem;">⚽</span>
+            <div>
+              <div style="font-weight:700;">Input Skor Pool</div>
+              <div style="font-size:var(--fs-xs);color:var(--c-text-muted);">Update hasil pertandingan</div>
+            </div>
+          </a>
+          <a href="scores.html#bracket" class="card" style="text-decoration:none;display:flex;align-items:center;gap:var(--sp-3);">
+            <span style="font-size:1.6rem;">🏆</span>
+            <div>
+              <div style="font-weight:700;">Input Skor Bracket</div>
+              <div style="font-size:var(--fs-xs);color:var(--c-text-muted);">16 besar hingga final</div>
+            </div>
+          </a>
+          <a href="history.html" class="card" style="text-decoration:none;display:flex;align-items:center;gap:var(--sp-3);">
+            <span style="font-size:1.6rem;">🏅</span>
+            <div>
+              <div style="font-weight:700;">Tambah Riwayat</div>
+              <div style="font-size:var(--fs-xs);color:var(--c-text-muted);">Upload foto & data juara</div>
+            </div>
+          </a>
+          <a href="settings.html" class="card" style="text-decoration:none;display:flex;align-items:center;gap:var(--sp-3);">
+            <span style="font-size:1.6rem;">⚙️</span>
+            <div>
+              <div style="font-weight:700;">Pengaturan</div>
+              <div style="font-size:var(--fs-xs);color:var(--c-text-muted);">Logo & nama turnamen</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Recent matches needing scores -->
+        <h2 class="section-title">Match Belum Selesai</h2>
+        <div id="pendingList">
+          <div class="loader"><div class="spinner"></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/admin/auth.js"></script>
+  <script>
+    (async () => {
+      const [allMatches, bracketMatches] = await Promise.all([
+        PoolMatches.getAll(),
+        BracketMatches.getAll(),
+      ]);
+
+      const finished = allMatches.filter(m => m.status === 'finished').length;
+      const pending  = allMatches.filter(m => m.status !== 'finished').length;
+      const bDone    = bracketMatches.filter(m => m.status === 'finished').length;
+
+      document.getElementById('statTotalMatches').textContent = allMatches.length;
+      document.getElementById('statFinished').textContent     = finished;
+      document.getElementById('statPending').textContent      = pending;
+      document.getElementById('statBracket').textContent      = bDone;
+
+      // List pending pool matches
+      const pend = allMatches.filter(m => m.status !== 'finished').slice(0, 8);
+      const pendEl = document.getElementById('pendingList');
+      if (!pend.length) {
+        pendEl.innerHTML = `<div class="empty-state"><p class="empty-icon">✅</p><p class="empty-text">Semua pertandingan pool sudah diinput!</p></div>`;
+      } else {
+        pendEl.innerHTML = `
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead><tr><th>Pool</th><th>Tim 1</th><th>Tim 2</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${pend.map(m => `
+                  <tr>
+                    <td><span class="round-label round-qf">Pool ${m.pool?.name||'?'}</span></td>
+                    <td style="font-weight:600;">${esc(m.team1?.name||'?')}</td>
+                    <td style="font-weight:600;">${esc(m.team2?.name||'?')}</td>
+                    <td><a href="scores.html" class="btn btn-sm btn-primary">Input Skor</a></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${allMatches.filter(m=>m.status!=='finished').length > 8 ? `<p style="margin-top:var(--sp-3);font-size:var(--fs-xs);color:var(--c-text-muted);">...dan ${allMatches.filter(m=>m.status!=='finished').length-8} match lainnya</p>` : ''}
+        `;
+      }
+
+      function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    })();
+  </script>
+</body>
+</html>

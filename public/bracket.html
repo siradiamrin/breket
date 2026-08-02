@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bagan Bracket — Indari Cup I 2026</title>
+  <meta name="description" content="Bagan bracket babak gugur Indari Cup I 2026. Update real-time."/>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/bracket.css"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="navbar-brand">
+        <svg class="navbar-logo-default" id="navLogo" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#2ecc71" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="9" fill="#2ecc71"/>
+          <path d="M18 9 L20 13 L18 17 L16 13 Z" fill="#071a0f"/>
+          <path d="M9 18 L13 20 L17 18 L13 16 Z" fill="#071a0f"/>
+          <path d="M27 18 L23 20 L19 18 L23 16 Z" fill="#071a0f"/>
+          <path d="M18 27 L16 23 L18 19 L20 23 Z" fill="#071a0f"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Indari Cup</span>
+          <span class="brand-subtitle">I · 2026</span>
+        </div>
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="standings.html" class="nav-link">📊 Klasemen</a></li>
+        <li><a href="schedule.html"  class="nav-link">📅 Jadwal</a></li>
+        <li><a href="bracket.html"   class="nav-link active">🏆 Bracket</a></li>
+        <li><a href="history.html"   class="nav-link">🏅 Sejarah</a></li>
+        <li><a href="../admin/login.html" class="nav-link" style="margin-left:var(--sp-2);border:1px solid var(--c-border);border-radius:var(--r-md);">🔐 Admin</a></li>
+      </ul>
+      <button class="navbar-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="navbar-drawer" id="navDrawer">
+    <ul class="drawer-nav">
+      <li><a href="standings.html" class="nav-link">📊 Klasemen</a></li>
+      <li><a href="schedule.html"  class="nav-link">📅 Jadwal & Hasil</a></li>
+      <li><a href="bracket.html"   class="nav-link active">🏆 Bagan Bracket</a></li>
+      <li><a href="history.html"   class="nav-link">🏅 Sejarah Juara</a></li>
+      <li><a href="../admin/login.html" class="nav-link" style="margin-top:var(--sp-4);border:1px solid var(--c-border);">🔐 Login Admin</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper">
+    <main class="page-content">
+      <div class="container">
+        <header class="page-header">
+          <h1 class="page-title">Bagan Bracket</h1>
+          <p class="page-subtitle">Babak gugur 16 besar — Update real-time tanpa refresh</p>
+        </header>
+      </div>
+
+      <!-- Bracket (full width scroll) -->
+      <div style="padding:0 var(--sp-4);">
+        <div class="bracket-scroll-hint">
+          <span>👆</span> Geser untuk melihat bagan lengkap
+        </div>
+        <div class="bracket-outer" id="bracketOuter">
+          <div id="bracketContent">
+            <div class="loader"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Champion highlight -->
+      <div class="container">
+        <div id="championDisplay" style="display:none;" class="champion-display mt-6">
+          <!-- Filled by JS if final is done -->
+        </div>
+
+        <!-- Realtime status -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:var(--sp-2);margin-top:var(--sp-6);font-size:var(--fs-xs);color:var(--c-text-dim);">
+          <div id="rtDot" style="width:6px;height:6px;border-radius:50%;background:var(--c-text-dim);"></div>
+          <span id="rtText">Menghubungkan...</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/bracket.js"></script>
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const drawer = document.getElementById('navDrawer');
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.classList.toggle('open');
+      drawer.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+    (async () => {
+      try {
+        const s = await Settings.get();
+        if (s?.logo_url) document.getElementById('navLogo').outerHTML = `<img class="navbar-logo" id="navLogo" src="${s.logo_url}" alt="Logo"/>`;
+      } catch(e){}
+    })();
+
+    // Drag-scroll for bracket
+    const outer = document.getElementById('bracketOuter');
+    let isDragging = false, startX, scrollLeft;
+    outer.addEventListener('mousedown', e => { isDragging=true; startX=e.pageX-outer.offsetLeft; scrollLeft=outer.scrollLeft; });
+    outer.addEventListener('mouseleave', () => isDragging=false);
+    outer.addEventListener('mouseup', () => isDragging=false);
+    outer.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      e.preventDefault();
+      outer.scrollLeft = scrollLeft - (e.pageX - outer.offsetLeft - startX);
+    });
+  </script>
+</body>
+</html>
